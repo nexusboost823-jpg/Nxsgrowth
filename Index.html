@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NXS Growth | Portal Akses</title>
+    <style>
+        /* Konfigurasi NXS Dark Red Theme */
+        :root {
+            --primary: #ff2a2a;         /* Merah Terang */
+            --secondary: #990000;       /* Merah Gelap / Crimson */
+            --dark-bg: #0d0707;         /* Hitam dengan sedikit tint merah */
+            --card-bg: #1a0e0e;         /* Background kartu abu-merah gelap */
+            --card-hover: #261414;      /* Background kartu saat hover */
+            --text-light: #fdfafb;
+            --text-muted: #b3a1a2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #050202 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: auto;
+            text-align: center;
+        }
+
+        /* Header Styling */
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        /* Styling untuk Image Logo Utama */
+        .logo-container {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            max-width: 100%;
+            width: clamp(200px, 40vw, 350px);
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 10px rgba(255, 42, 42, 0.2)); 
+        }
+
+        .subtitle {
+            font-size: clamp(0.95rem, 3vw, 1.15rem);
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        /* Profil Founder */
+        .founder-section {
+            margin-bottom: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .founder-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 8px 20px rgba(255, 42, 42, 0.3);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .founder-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .founder-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+            letter-spacing: 1px;
+        }
+
+        .founder-title {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Social Media Buttons */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 42, 42, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .social-btn img {
+            width: 50%;
+            height: 50%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 42, 42, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .social-btn:hover img {
+            transform: scale(1.2);
+            filter: brightness(0) invert(1); /* Membuat icon putih saat di-hover */
+        }
+
+        /* Grid Responsif */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            padding: 0.5rem;
+        }
+
+        /* Tombol / Kartu Akses */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 42, 42, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            background-color: #222;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(13, 7, 7, 0) 40%, rgba(26, 14, 14, 1) 100%);
+        }
+
+        .card-content {
+            padding: 1.8rem;
+            text-align: left;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 42, 42, 0.4);
+            box-shadow: 0 15px 30px rgba(255, 42, 42, 0.15);
+            background: var(--card-hover);
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card:hover .card-title {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            color: #594748;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Efek Ambient Glow Merah di Background */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 70vw;
+            height: 70vw;
+            max-width: 800px;
+            background: radial-gradient(circle, rgba(255, 42, 42, 0.04) 0%, rgba(0,0,0,0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow"></div>
+    
+    <div class="container">
+        <!-- Header Portal -->
+        <div class="header">
+            <div class="logo-container">
+                <!-- Ganti file ini dengan logo NXS milikmu -->
+                <img src="logo-nxs-utama.png" alt="Logo NXS Growth" class="logo-img">
+            </div>
+            <p class="subtitle">Digital Agency & Web Portal Terpadu</p>
+        </div>
+
+        <!-- Profil Founder & Sosial Media -->
+        <div class="founder-section">
+            <!-- Ganti file ini dengan foto Mas Leon -->
+            <img src="foto-leon-widjaja.jpg" alt="Leon A. Widjaja" class="founder-photo">
+            <h2 class="founder-name">Leon A. Widjaja</h2>
+            <p class="founder-title">Founder NXS Growth</p>
+            
+            <div class="social-links">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6288707031218" class="social-btn" target="_blank" rel="noopener">
+                    <img src="icon-wa.png" alt="WhatsApp">
+                </a>
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/nxs_growth?igsh=MWowaTJwdXZ4dTBqYg==G" class="social-btn" target="_blank" rel="noopener">
+                    <img src="icon-ig.png" alt="Instagram">
+                </a>
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61574087017648" class="social-btn" target="_blank" rel="noopener">
+                    <img src="icon-fb.png" alt="Facebook">
+                </a>
+            </div>
+        </div>
+
+        <!-- Grid Menu Utama -->
+        <div class="portal-grid">
+            
+            <a href="https://nxs.dashportal.cloud/" class="card" target="_blank" rel="noopener">
+                <div class="card-image">
+                    <!-- Ganti file ini dengan gambar banner/ilustrasi dashportal -->
+                    <img src="gambar-dashportal.jpg" alt="NXS Dashportal">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-title">🚀 NXS Dashportal</div>
+                        <p class="card-desc">Akses cepat dasbor klien terpusat. Kelola seluruh layanan digital agency, monitoring performa, dan fitur premium Anda di satu tempat.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://nxsgrowth.blogspot.com/" class="card" target="_blank" rel="noopener">
+                <div class="card-image">
+                    <!-- Ganti file ini dengan gambar banner/ilustrasi google maps -->
+                    <img src="gambar-gmaps.jpg" alt="Optimasi Google Maps">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="card-title">📍 Optimasi Google Maps</div>
+                        <p class="card-desc">Blog strategi eksklusif dari NXS Growth. Temukan kumpulan panduan, trik, dan insight tajam untuk meroketkan visibilitas bisnis lokal Anda di maps.</p>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            &copy; 2026 NXS GROWTH | Digital Agency. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
